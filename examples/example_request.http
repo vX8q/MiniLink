@@ -1,0 +1,8 @@
+POST http://localhost:8080/shorten
+Content-Type: application/json
+
+{
+  "url": "https://golang.org"
+}
+
+GET http://localhost:8080/{{code-from-response}}
