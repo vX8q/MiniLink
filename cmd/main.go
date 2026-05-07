@@ -2,6 +2,7 @@ package main
 
 import (
 	"log"
+	"os"
 	"time"
 
 	"shorty/internal/cache"
@@ -12,8 +13,12 @@ import (
 )
 
 func main() {
+	dbPath := os.Getenv("DB_PATH")
+	if dbPath == "" {
+		dbPath = "shorty.db"
+	}
 
-	store, err := storage.NewSQLiteStorage("shorty.db")
+	store, err := storage.NewSQLiteStorage(dbPath)
 	if err != nil {
 		log.Fatalf("failed to open storage: %v", err)
 	}

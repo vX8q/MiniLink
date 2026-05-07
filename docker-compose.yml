@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    container_name: shorty-app
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_PATH=/data/shorty.db
+    volumes:
+      - shorty_data:/data
+    restart: unless-stopped
+
+volumes:
+  shorty_data:
